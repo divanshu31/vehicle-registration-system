@@ -1,0 +1,60 @@
+# ═══════════════════════════════════════════════════════════
+# Docker Compose for Vehicle Registration System
+# Orchestrates the VRS application along with monitoring
+# ═══════════════════════════════════════════════════════════
+
+version: '3.8'
+
+services:
+  # ── Main Application ──
+  vrs-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vrs-application
+    image: vehicle-registration-system:2.0.0
+    ports:
+      - "8080:8080"
+    environment:
+      - JAVA_OPTS=-Xmx256m -Xms128m
+      - APP_ENV=production
+    restart: unless-stopped
+    networks:
+      - vrs-network
+    healthcheck:
+      test: ["CMD", "java", "-version"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # ── Prometheus (Monitoring) ──
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: vrs-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+    networks:
+      - vrs-network
+    restart: unless-stopped
+
+  # ── Grafana (Dashboard) ──
+  grafana:
+    image: grafana/grafana:latest
+    container_name: vrs-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin123
+    depends_on:
+      - prometheus
+    networks:
+      - vrs-network
+    restart: unless-stopped
+
+networks:
+  vrs-network:
+    driver: bridge
