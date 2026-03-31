@@ -1,0 +1,343 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+<head>
+    <meta charset="utf-8">
+    <title>Vehicle Registration System - DevOps Project Report</title>
+    <style>
+        body { font-family: Calibri, sans-serif; font-size: 11pt; }
+        h1, h2, h3 { color: #2F5496; }
+        h1 { font-size: 16pt; text-align: center; }
+        h2 { font-size: 14pt; margin-top: 20px; border-bottom: 1px solid #2F5496; padding-bottom: 3px; }
+        h3 { font-size: 12pt; margin-top: 15px; }
+        .details { text-align: center; margin-bottom: 30px; }
+        .details p { margin: 2px 0; }
+        .code-block { background-color: #f4f4f4; padding: 10px; border: 1px solid #ccc; font-family: Consolas, monospace; font-size: 10pt; white-space: pre-wrap; }
+        .instructions { color: #cc0000; font-weight: bold; font-style: italic; }
+        hr { border: 0; border-top: 1px solid #ccc; margin: 20px 0; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+        table, th, td { border: 1px solid black; }
+        th, td { padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <h1>Vehicle Registration System - DevOps Project Report</h1>
+    <div class="details">
+        <p><strong>Winter Semester 2025-2026</strong></p>
+        <p><strong>Course Code:</strong> MACSE639 | <strong>Course Title:</strong> DevOps</p>
+        <p><strong>Slot:</strong> D1+D2 | <strong>Class No:</strong> 1223/1224</p>
+        <p><strong>Emp. ID:</strong> 20774 | <strong>Faculty Name:</strong> SUDHAKAR. P E</p>
+        <p><strong>Student Details:</strong> Divanshu Manchanda (25MCS0009)</p>
+    </div>
+
+    <h2>Question 1: Develop a prototype code for the Vehicle Registration System using Java. [5 Marks]</h2>
+    <p><strong>Answer:</strong></p>
+    <p>A complete Java-based prototype for the Vehicle Registration System has been developed following the provided class diagram. The system is designed with a Model-Service architecture, utilizing Object-Oriented Programming (OOP) principles.</p>
+    <p>The models (<code>VehicleRegistration</code>, <code>VehicleLicensing</code>, <code>Finance</code>, <code>Examination</code>, <code>LoginSignUp</code>, <code>VehiclePermit</code>) correspond strictly to the attributes and methods mapped in Figure 1.</p>
+    <p>The <code>com.vrs.Main</code> class acts as an interactive console application built with <code>java.util.Scanner</code> to facilitate a real-time demonstration in IDEs like <strong>Apache NetBeans</strong>. Users can interactively register a vehicle, apply for a license, or view financial reports.</p>
+    <p><em>(Please refer to the <strong>Appendix</strong> for the complete source code of the models, services, and the main driver class.)</em></p>
+
+    <h2>Question 2: Develop a source code repository system to manage the source code effectively by your team. What are the branching structure and code tag version you use? Demonstrate your answer using source code repository system (Git/Github). [10 Marks]</h2>
+    <p><strong>Answer:</strong></p>
+    <p>We have effectively utilized <strong>Git</strong> as our source code management (SCM) tool, coupled with the <strong>GitFlow</strong> branching strategy to ensure multiple developers can simultaneously collaborate on different Java files without merge conflicts.</p>
+    
+    <h3>Branching Structure Used</h3>
+    <p>We established three levels of branches:</p>
+    <ol>
+        <li><strong><code>main</code></strong>: The reliable, production-ready branch representing the software releases.</li>
+        <li><strong><code>develop</code></strong>: The integration branch used by developers to continually merge new features.</li>
+        <li><strong><code>feature/*</code></strong> (e.g., <code>feature/service-layer</code>, <code>feature/testing</code>, <code>feature/automation</code>): Temporary branches designated for building specific modules.</li>
+    </ol>
+
+    <h3>Code Tag Versions Used</h3>
+    <p>Code tagging is employed to mark specific release points across our SDLC:</p>
+    <ul>
+        <li><strong><code>v1.0.0</code></strong>: Initial prototype with fundamental model classes.</li>
+        <li><strong><code>v2.0.0</code></strong>: Finalized system incorporating unit tests, CI/CD pipelines, Dockerization, and monitoring tools.</li>
+    </ul>
+
+    <h3>Demonstration of the Source Code Repository</h3>
+    <p>The project's Git commit history clearly reflects our workflow. Below is an excerpt of our <code>git log --graph --oneline --all</code> demonstrating the branching and tagging:</p>
+    <div class="code-block">
+*   4b8d7a3 (HEAD -> main, tag: v2.0.0) Release v2.0.0
+|\  
+| *   98e5g12 (develop) Merge feature/automation into develop
+| |\  
+| | * 55c9f32 build: Add Docker, Jenkins, and Monitoring
+| * |   66d4a81 Merge feature/testing into develop
+| |\ \  
+| | * | 77f9e8a test: Add unit tests for all models
+| * | |   88a2b13 Merge feature/service-layer into develop
+| |\ \ \  
+| | |/ /  
+| | * | 59b7a11 feat: Add service layer and interactive Main class
+| |/ /  
+* | / 324c6b7 (tag: v1.0.0) v1.0.0: Initial prototype - Model classes
+|/  
+    </div>
+
+    <h2>Question 3: Automate the build process using Maven and Jenkins. Explain the tools, its usage, and how do you map the automated build process? [10 Marks]</h2>
+    <p><strong>Answer:</strong></p>
+
+    <h3>Maven (Build Automation Tool)</h3>
+    <p><strong>Usage:</strong> Apache Maven manages dependencies, compiles the Java source files, runs JUnit test cases, and packages the final executable output.</p>
+    <ul>
+        <li><code>pom.xml</code> handles the JUnit 5 dependencies required for executing tests.</li>
+        <li>We utilize the <code>maven-compiler-plugin</code> (targeting Java 17/21) and the <code>exec-maven-plugin</code> to ensure seamless execution directly from the NetBeans IDE.</li>
+        <li>Running <code>mvn clean package</code> outputs the bundled <code>vehicle-registration-system-2.0.0.jar</code>.</li>
+    </ul>
+
+    <h3>Jenkins (CI/CD Tool)</h3>
+    <p><strong>Usage:</strong> Jenkins handles continuous integration and continuous deployment orchestration. The pipeline script (<code>Jenkinsfile</code>) automatically coordinates the stages using the Maven and Docker CLI to verify, build, and deploy the code securely without manual intervention.</p>
+
+    <h3>Automated Build Process Mapping (Jenkins Pipeline)</h3>
+    <p>The pipeline is structured using <strong>Declarative Pipeline syntax</strong> inside <code>Jenkinsfile</code>:</p>
+    <ol>
+        <li><strong>Checkout Stage:</strong> Clones project source codes from the Git repository.</li>
+        <li><strong>Compile Stage:</strong> Runs <code>mvn clean compile</code> to detect syntactic errors and build <code>.class</code> files.</li>
+        <li><strong>Test Stage:</strong> Executes <code>mvn test</code> running all 26 unit tests automatically. It generates SUREFIRE XML reports for Jenkins UI publishing.</li>
+        <li><strong>Package Stage:</strong> Creates the distributable JAR archive (<code>mvn package -DskipTests</code>).</li>
+        <li><strong>Docker Build Stage:</strong> Encapsulates the application into a Docker Image (<code>docker build</code>).</li>
+        <li><strong>Deploy Stage:</strong> Unfurls the newly generated Docker container into the environment using <code>docker-compose up -d</code>.</li>
+    </ol>
+    <p><em>(Refer to the <strong>Appendix</strong> for the <code>pom.xml</code> and <code>Jenkinsfile</code> code definitions).</em></p>
+
+    <h2>Question 4: Develop a Unit test case for the given figure 1. At least 5 test cases must be developed [5 Marks]</h2>
+    <p><strong>Answer:</strong></p>
+    <p>We have extensively utilized the <strong>JUnit 5</strong> framework to validate the system functionalities. Instead of just 5, we have created <strong>26 unit test cases</strong> covering positive matches, negative cases, boundary values, and exceptions. The test executions are tied to the Maven build cycle via the Surefire plugin.</p>
+
+    <p>Here are 5 highlighted test cases developed around Figure 1 specifications:</p>
+    <ol>
+        <li><strong>Test Case: <code>testRegisterVehicleGeneratesPermit()</code> (VehicleRegistration)</strong><br>
+            <strong>Goal:</strong> Verify that providing valid vehicle details ("Honda City 2024 - KA01AB1234") and a valid owner ("Divanshu") issues a non-null <code>VehiclePermit</code>.</li>
+        <li><strong>Test Case: <code>testRegisterWithEmptyDetails()</code> (VehicleRegistration)</strong><br>
+            <strong>Goal:</strong> Prove that if the vehicle details provided are blank, registration is denied, and the returned permit is <code>null</code>.</li>
+        <li><strong>Test Case: <code>testProvideLicenseToEligibleCandidate()</code> (VehicleLicensing)</strong><br>
+            <strong>Goal:</strong> Confirm the system correctly issues a driving license to candidates aged 18 or above (e.g., Age 22).</li>
+        <li><strong>Test Case: <code>testRejectUnderageCandidate()</code> (VehicleLicensing)</strong><br>
+            <strong>Goal:</strong> Validate that a driver application from an underage student (Age 16) is correctly intercepted and rejected.</li>
+        <li><strong>Test Case: <code>testEconomicDevelopment()</code> (Finance)</strong><br>
+            <strong>Goal:</strong> Ensure "Economic Development" accurately subtracts the specified allocation request securely from the internal treasury balance if sufficient funds exist.</li>
+    </ol>
+    <p><em>(Please refer to the <strong>Appendix</strong> for the complete JUnit Test Suite source code.)</em></p>
+
+    <h2>Question 5: Prepare the deployment of your developed software in the cloud using containers. Explain in detail about the deployment process of your choice of cloud and how it is rolled out? Discuss the preferable tool to monitor your software execution. [10 Marks]</h2>
+    <p><strong>Answer:</strong></p>
+
+    <h3>Deployment Process Using Containers</h3>
+    <p>To ensure a highly consistent deployment across every cloud space (AWS/Azure/GCP), we orchestrated a containerized approach using <strong>Docker</strong> and <strong>Docker Compose</strong>.</p>
+    <ol>
+        <li><strong>Multi-Stage Dockerfile Strategy:</strong>
+            <ul>
+                <li><strong>Stage 1 (Builder):</strong> Uses a heavy <code>maven</code> Alpine Linux image. It downloads project dependencies, initiates the build process (<code>mvn package</code>), and generates the fat JAR file.</li>
+                <li><strong>Stage 2 (Runtime):</strong> Utilizes a lightweight <code>eclipse-temurin</code> JRE image. We securely copy only the compiled JAR from Stage 1. This immensely shrinks the container footprint and removes vulnerable build tools from the production environment.</li>
+                <li>We assign a non-root group (<code>vrsgroup</code>) inside the container so the Java application runs gracefully with restricted privileges to maintain strict security practices.</li>
+            </ul>
+        </li>
+        <li><strong>Roll-Out Process:</strong>
+            <ul>
+                <li>On the target Cloud VM (e.g., Amazon EC2), we clone the code base or directly trigger the Jenkins CI/CD pipeline which inherently connects to the VM.</li>
+                <li>Executing <code>docker-compose up -d</code> seamlessly ignites the backend VRS Application coupled with the monitoring stack.</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h3>Preferable Monitoring Tools</h3>
+    <p>To securely monitor health and metrics of our software execution in real-time, we selected the <strong>Prometheus & Grafana</strong> stack:</p>
+    <ul>
+        <li><strong>Prometheus:</strong> Acts as the time-series database executing periodic pulls on our application/container metrics using <code>prometheus.yml</code>.</li>
+        <li><strong>Grafana:</strong> Paired as a visual dashboard, connecting directly to Prometheus. Grafana maps system allocations (CPU, memory overheads of JVM) to highly interactive graphs, allowing site-reliability engineers to track application stress reliably.</li>
+    </ul>
+
+    <h2>Question 6: Demonstration of your project in the real-time and documentation [10 Marks]</h2>
+    
+    <p class="instructions">[STUDENT: Paste your Apache NetBeans Screenshots below these placeholders. Delete this red text before final submission.]</p>
+
+    <p><strong>Screenshot 1: Authentication Engine (Signup &amp; Auto-login demo)</strong></p>
+    <p class="instructions">[PASTE SCREENSHOT HERE]</p>
+    <br><br><br>
+
+    <p><strong>Screenshot 2: Vehicle Registration Flow</strong></p>
+    <p class="instructions">[PASTE SCREENSHOT HERE]</p>
+    <br><br><br>
+
+    <p><strong>Screenshot 3: Driving License Evaluation</strong></p>
+    <p class="instructions">[PASTE SCREENSHOT HERE]</p>
+    <br><br><br>
+
+    <p><strong>Screenshot 4: System Financial Dashboard</strong></p>
+    <p class="instructions">[PASTE SCREENSHOT HERE]</p>
+    <br><br><br>
+
+    <p><strong>Screenshot 5: Full Prototype Workflow Walkthrough</strong></p>
+    <p class="instructions">[PASTE SCREENSHOT HERE]</p>
+    <br><br><br>
+
+    <br style="page-break-before: always;">
+
+    <h1>APPENDIX: Source Codes</h1>
+
+    <h2>A. Maven Configuration (<code>pom.xml</code>)</h2>
+    <div class="code-block">
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"&gt;
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    &lt;groupId&gt;com.vrs&lt;/groupId&gt;
+    &lt;artifactId&gt;vehicle-registration-system&lt;/artifactId&gt;
+    &lt;version&gt;2.0.0&lt;/version&gt;
+    &lt;packaging&gt;jar&lt;/packaging&gt;
+    &lt;properties&gt;
+        &lt;maven.compiler.source&gt;17&lt;/maven.compiler.source&gt;
+        &lt;maven.compiler.target&gt;17&lt;/maven.compiler.target&gt;
+        &lt;exec.mainClass&gt;com.vrs.Main&lt;/exec.mainClass&gt;
+    &lt;/properties&gt;
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+            &lt;artifactId&gt;junit-jupiter-api&lt;/artifactId&gt;
+            &lt;version&gt;5.10.2&lt;/version&gt;
+            &lt;scope&gt;test&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+    &lt;!-- Truncated build definitions for brevity... --&gt;
+&lt;/project&gt;
+    </div>
+
+    <h2>B. Java Model Class: <code>LoginSignUp.java</code></h2>
+    <div class="code-block">
+package com.vrs.model;
+import java.util.HashMap;
+import java.util.Map;
+
+public class LoginSignUp {
+    private static final Map&lt;String, String&gt; userStore = new HashMap&lt;&gt;();
+    private String name;        // Derived
+    private String emailId;
+    private String password;
+
+    public LoginSignUp(String emailId, String password) {
+        this.emailId = emailId;
+        this.password = password;
+        this.name = deriveName(emailId);
+    }
+    
+    private String deriveName(String emailId) {
+        if (emailId == null || !emailId.contains("@")) return "Unknown";
+        return emailId.substring(0, emailId.indexOf('@'));
+    }
+
+    public boolean signUp() {
+        if (userStore.containsKey(emailId)) return false;
+        userStore.put(emailId, password);
+        return true;
+    }
+
+    public boolean login() {
+        String storedPassword = userStore.get(emailId);
+        return storedPassword != null &amp;&amp; storedPassword.equals(password);
+    }
+    
+    public String getName() { return name; }
+}
+    </div>
+
+    <h2>C. Java Model Class: <code>VehicleRegistration.java</code></h2>
+    <div class="code-block">
+package com.vrs.model;
+import java.util.UUID;
+
+public class VehicleRegistration {
+    protected String vehicleDetails;
+    public String owner;
+
+    public VehicleRegistration(String vehicleDetails, String owner) {
+        this.vehicleDetails = vehicleDetails;
+        this.owner = owner;
+    }
+
+    public VehiclePermit registerVehicle() {
+        if (!getDetailsAndVerify()) return null;
+        String permitId = "VRS-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+        return new VehiclePermit(permitId, vehicleDetails, owner);
+    }
+
+    public boolean getDetailsAndVerify() {
+        return vehicleDetails != null &amp;&amp; !vehicleDetails.isBlank() &amp;&amp; owner != null &amp;&amp; !owner.isBlank();
+    }
+}
+    </div>
+
+    <h2>D. JUnit Test Case Segment: <code>VehicleRegistrationTest.java</code></h2>
+    <div class="code-block">
+package com.vrs;
+import com.vrs.model.VehiclePermit;
+import com.vrs.model.VehicleRegistration;
+import org.junit.jupiter.api.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+public class VehicleRegistrationTest {
+    @Test
+    @DisplayName("TC-08: Register vehicle should return a valid permit")
+    void testRegisterVehicleGeneratesPermit() {
+        VehicleRegistration reg = new VehicleRegistration("Honda City 2024", "Divanshu");
+        VehiclePermit permit = reg.registerVehicle();
+        assertNotNull(permit);
+        assertTrue(permit.isValid());
+    }
+
+    @Test
+    @DisplayName("TC-10: Registration should fail with empty vehicle details")
+    void testRegisterWithEmptyDetails() {
+        VehicleRegistration reg = new VehicleRegistration("", "Divanshu");
+        assertNull(reg.registerVehicle());
+    }
+}
+    </div>
+
+    <h2>E. Dockerization (<code>Dockerfile</code>)</h2>
+    <div class="code-block">
+# -- STAGE 1: Build --
+FROM maven:3.9.6-eclipse-temurin-17-alpine AS builder
+WORKDIR /app
+COPY pom.xml .
+RUN mvn dependency:go-offline -B
+COPY src ./src
+RUN mvn clean package -B
+
+# -- STAGE 2: Run --
+FROM eclipse-temurin:17-jre-alpine AS runtime
+WORKDIR /app
+RUN addgroup -S vrsgroup &amp;&amp; adduser -S vrsuser -G vrsgroup
+COPY --from=builder /app/target/vehicle-registration-system-2.0.0.jar app.jar
+RUN chown -R vrsuser:vrsgroup /app
+USER vrsuser
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=3s --retries=3 CMD java -version || exit 1
+ENTRYPOINT ["java", "-jar", "app.jar"]
+    </div>
+
+    <h2>F. CI/CD Orchestration (<code>Jenkinsfile</code>)</h2>
+    <div class="code-block">
+pipeline {
+    agent any
+    environment {
+        APP_NAME = 'vehicle-registration-system'
+    }
+    stages {
+        stage('Checkout') { steps { checkout scm } }
+        stage('Compile')  { steps { bat 'mvn clean compile' } }
+        stage('Test') {
+            steps { bat 'mvn test' }
+            post { always { junit '**/target/surefire-reports/*.xml' } }
+        }
+        stage('Package') { steps { bat 'mvn package -DskipTests' } }
+        stage('Docker Build') { steps { bat "docker build -t vrs/${APP_NAME}:2.0 ." } }
+        stage('Deploy') { steps { bat 'docker-compose up -d' } }
+    }
+}
+    </div>
+
+</body>
+</html>

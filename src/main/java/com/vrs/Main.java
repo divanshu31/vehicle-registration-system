@@ -5,7 +5,7 @@ import com.vrs.service.*;
 import java.util.Scanner;
 
 /**
- * Main class — Entry point for the Vehicle Registration System.
+ * Main class - Entry point for the Vehicle Registration System.
  * Provides an interactive console-based menu for demonstrating all features.
  * 
  * @author Divanshu Manchanda (25MCS0009)
@@ -40,6 +40,7 @@ public class Main {
         System.out.println("  Divanshu Manchanda (25MCS0009)");
         System.out.println("============================================\n");
         scanner.close();
+        System.exit(0);
     }
 
     /**
@@ -67,8 +68,8 @@ public class Main {
         System.out.println("  3. Quick Demo (Auto Login)");
         System.out.println("  0. Exit");
         System.out.println("--------------------------------------------");
-        System.out.print("  Enter your choice: ");
-
+        System.out.println("  Enter your choice: ");
+        
         int choice = readInt();
 
         switch (choice) {
@@ -106,7 +107,7 @@ public class Main {
         System.out.println("  6. Logout");
         System.out.println("  0. Exit");
         System.out.println("--------------------------------------------");
-        System.out.print("  Enter your choice: ");
+        System.out.println("  Enter your choice: ");
 
         int choice = readInt();
 
@@ -143,9 +144,9 @@ public class Main {
 
     private static void handleSignUp() {
         System.out.println("\n--- SIGN UP ---");
-        System.out.print("  Enter Email ID: ");
+        System.out.println("  Enter Email ID: ");
         String email = scanner.nextLine().trim();
-        System.out.print("  Enter Password (min 6 chars): ");
+        System.out.println("  Enter Password (min 6 chars): ");
         String password = scanner.nextLine().trim();
 
         boolean result = authService.registerUser(email, password);
@@ -158,9 +159,9 @@ public class Main {
 
     private static void handleLogin() {
         System.out.println("\n--- LOGIN ---");
-        System.out.print("  Enter Email ID: ");
+        System.out.println("  Enter Email ID: ");
         String email = scanner.nextLine().trim();
-        System.out.print("  Enter Password: ");
+        System.out.println("  Enter Password: ");
         String password = scanner.nextLine().trim();
 
         boolean result = authService.authenticateUser(email, password);
@@ -203,9 +204,9 @@ public class Main {
         System.out.println("\n============================================");
         System.out.println("      VEHICLE REGISTRATION");
         System.out.println("============================================");
-        System.out.print("  Enter Vehicle Details (e.g., Honda City 2024 - KA01AB1234): ");
+        System.out.println("  Enter Vehicle Details (e.g., Honda City 2024 - KA01AB1234): ");
         String vehicleDetails = scanner.nextLine().trim();
-        System.out.print("  Enter Owner Name: ");
+        System.out.println("  Enter Owner Name: ");
         String ownerName = scanner.nextLine().trim();
 
         VehiclePermit permit = regService.processRegistration(vehicleDetails, ownerName);
@@ -226,13 +227,13 @@ public class Main {
         System.out.println("\n============================================");
         System.out.println("      DRIVING LICENSE APPLICATION");
         System.out.println("============================================");
-        System.out.print("  Enter Applicant Name: ");
+        System.out.println("  Enter Applicant Name: ");
         String name = scanner.nextLine().trim();
-        System.out.print("  Enter Age: ");
+        System.out.println("  Enter Age: ");
         int age = readInt();
-        System.out.print("  Enter Address: ");
+        System.out.println("  Enter Address: ");
         String address = scanner.nextLine().trim();
-        System.out.print("  Enter Examination Score (0-100): ");
+        System.out.println("  Enter Examination Score (0-100): ");
         int score = readInt();
 
         boolean result = licService.processLicenseApplication(name, age, address, score);
@@ -261,9 +262,9 @@ public class Main {
         System.out.println("      FUND ALLOCATION");
         System.out.println("============================================");
         System.out.println("  Current Balance: Rs." + String.format("%.2f", finService.getCurrentBalance()));
-        System.out.print("  Enter Amount to Allocate: ");
+        System.out.println("  Enter Amount to Allocate: ");
         double amount = readDouble();
-        System.out.print("  Enter Purpose: ");
+        System.out.println("  Enter Purpose: ");
         String purpose = scanner.nextLine().trim();
 
         boolean result = finService.allocateFunds(amount, purpose);
@@ -276,7 +277,7 @@ public class Main {
     }
 
     // ========================================================
-    // Complete Demo — Runs all features automatically
+    // Complete Demo - Runs all features automatically
     // ========================================================
 
     private static void handleCompleteDemo() {
